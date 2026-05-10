@@ -1,0 +1,12 @@
+.venv
+.git
+.gitignore
+.pytest_cache
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.idea
+.vscode
+uploads/*
+*.md
+!README.md

@@ -1,0 +1,17 @@
+# Blueprint Render — optionnel : « New » → « Blueprint » → connecter ce repo.
+# Tu peux aussi créer un Web Service Docker à la main (voir docs/DEPLOY_RENDER.md).
+services:
+  - type: web
+    name: ma3ak-ai-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: FLASK_DEBUG
+        value: "false"
+      # À renseigner dans le tableau de Render : Environment → Add Environment Variable
+      - key: MA3AK_API_KEY
+        sync: false
