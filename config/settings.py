@@ -13,7 +13,7 @@ TTS_MODEL_DIR = MODELS_DIR / "tts"
 
 # Uploaded audio files are stored temporarily before transcription.
 UPLOAD_FOLDER = BASE_DIR / "uploads"
-MAX_CONTENT_LENGTH = 25 * 1024 * 1024  # 25 MB
+MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # 10 MB — keeps RAM safe on 512 MB instances
 
 # Whisper model size.  "tiny" keeps RAM under Render free-tier limits (~512 MB).
 # Override with env var WHISPER_MODEL_NAME (tiny|base|small|medium|large).

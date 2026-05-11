@@ -1,6 +1,7 @@
 """Flask entry point for the Ma3ak AI backend."""
 
 import logging
+import os
 import sys
 import uuid
 from pathlib import Path
@@ -12,6 +13,8 @@ from threading import Lock
 
 from flask import Flask, jsonify, request
 from werkzeug.utils import secure_filename
+
+_DEPLOY_VERSION = "3.0.0-openai-stt"
 
 
 # Allow running this file directly with: python ai_module/api/app.py
@@ -207,8 +210,10 @@ def create_app() -> Flask:
         return jsonify(
             {
                 "status": "ok",
+                "version": _DEPLOY_VERSION,
                 "api_key_required": bool(API_KEY),
                 "stt_backend": STT_BACKEND,
+                "openai_key_set": bool(os.getenv("OPENAI_API_KEY", "").strip()),
                 "whisper_loaded": is_whisper_loaded(),
                 "whisper_model": WHISPER_MODEL_NAME,
                 "whisper_languages": sorted(WHISPER_ALLOWED_LANGUAGES),

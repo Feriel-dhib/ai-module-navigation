@@ -1,9 +1,8 @@
-flask
-gunicorn
+flask>=3.0
+gunicorn>=21.2
 opencv-python-headless
 mediapipe
 numpy
 pyttsx3
-openai
+openai>=1.0
 requests
-protobuf>=3.20,<5
