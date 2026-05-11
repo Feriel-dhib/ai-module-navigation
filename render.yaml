@@ -15,3 +15,9 @@ services:
       # À renseigner dans le tableau de Render : Environment → Add Environment Variable
       - key: MA3AK_API_KEY
         sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: STT_BACKEND
+        value: "openai"
+      - key: WHISPER_MODEL_NAME
+        value: "tiny"

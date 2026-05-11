@@ -27,5 +27,6 @@ ENV PORT=5001
 EXPOSE 5001
 
 # Un seul worker : Whisper/MediaPipe chargés en mémoire (évite de doubler la RAM).
+# --threads 1 : sur Render gratuit (~512 Mo), 2 threads peut faire pic mémoire + restart OOM.
 # timeout élevé pour /stt et /eye-navigation.
-CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 2 --timeout 420 ai_module.api.app:app"]
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 1 --timeout 420 ai_module.api.app:app"]

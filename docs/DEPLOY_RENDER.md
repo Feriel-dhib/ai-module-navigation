@@ -7,6 +7,17 @@ Ce guide suppose que ton code est sur **GitHub** (ou GitLab / Bitbucket connect�
 - **Compte** : [render.com](https://render.com) — inscription gratuite.
 - **Limites** : Whisper + PyTorch + MediaPipe sont **lourds**. Le plan **gratuit** peut échouer au build (timeout, RAM) ou être très lent. En pratique, un plan **payant** avec au moins **2 Go RAM** est plus fiable.
 
+### Si Render envoie « exceeded its memory limit » (OOM)
+
+Le **plan gratuit** (~512 Mo RAM) est souvent **trop petit** : au premier `/stt`, Whisper charge le modèle en RAM ; `/eye-navigation` charge MediaPipe Face Mesh. Un pic ou deux requêtes peut faire redémarrer le service.
+
+**Actions recommandées :**
+
+1. **Monter l’instance** sur Render (au moins **1 Go**, idéal **2 Go**) pour ce service — c’est la solution la plus fiable.
+2. Vérifier les **logs** au moment du crash (pics de trafic, uploads volumineux).
+3. Côté client Flutter : éviter d’envoyer **beaucoup de requêtes en parallèle** vers `/stt` et `/eye-navigation`.
+4. Après déploiement du Dockerfile à jour : **1 worker, 1 thread** Gunicorn (réduit un peu la mémoire vs 2 threads).
+
 ---
 
 ## Étape 1 — Pousser le projet sur Git

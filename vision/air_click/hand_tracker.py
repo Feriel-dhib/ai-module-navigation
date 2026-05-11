@@ -15,7 +15,7 @@ class HandTracker:
     ) -> None:
         self._hands_module = mp.solutions.hands
         self._hands = self._hands_module.Hands(
-            static_image_mode=False,
+            static_image_mode=True,
             max_num_hands=max_num_hands,
             min_detection_confidence=detection_confidence,
             min_tracking_confidence=tracking_confidence,

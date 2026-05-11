@@ -1,0 +1,6 @@
+# Includes everything in requirements.txt plus local Whisper support.
+# Usage: pip install -r requirements-local.txt
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.3.1+cpu
+git+https://github.com/openai/whisper.git

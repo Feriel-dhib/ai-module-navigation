@@ -15,8 +15,23 @@ TTS_MODEL_DIR = MODELS_DIR / "tts"
 UPLOAD_FOLDER = BASE_DIR / "uploads"
 MAX_CONTENT_LENGTH = 25 * 1024 * 1024  # 25 MB
 
-# Whisper model size. "base" is a good balance for local development.
-WHISPER_MODEL_NAME = "base"
+# Whisper model size.  "tiny" keeps RAM under Render free-tier limits (~512 MB).
+# Override with env var WHISPER_MODEL_NAME (tiny|base|small|medium|large).
+WHISPER_MODEL_NAME = os.getenv("WHISPER_MODEL_NAME", "tiny")
+
+# STT backend: "openai" uses the remote Whisper API (needs OPENAI_API_KEY),
+# "local" loads the model in-process, "auto" picks openai if the key exists.
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
+STT_BACKEND = os.getenv("STT_BACKEND", "auto").strip().lower()
+if STT_BACKEND == "auto":
+    STT_BACKEND = "openai" if OPENAI_API_KEY else "local"
+
+if STT_BACKEND == "openai" and not OPENAI_API_KEY:
+    import logging as _logging
+    _logging.getLogger(__name__).warning(
+        "STT_BACKEND='openai' but OPENAI_API_KEY is empty — /stt will fail. "
+        "Set OPENAI_API_KEY in your Render Environment Variables."
+    )
 
 # Langues acceptées pour la transcription (codes ISO 639-1 utilisés par Whisper).
 WHISPER_ALLOWED_LANGUAGES = frozenset({"en", "fr", "ar"})

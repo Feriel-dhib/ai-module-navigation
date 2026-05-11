@@ -27,12 +27,15 @@ class _ClientEyeState:
 _states: Dict[str, _ClientEyeState] = {}
 _states_lock = Lock()
 _tracker: Optional[EyeTracker] = None
+_tracker_lock = Lock()
 
 
 def _get_tracker() -> EyeTracker:
     global _tracker
     if _tracker is None:
-        _tracker = EyeTracker()
+        with _tracker_lock:
+            if _tracker is None:
+                _tracker = EyeTracker()
     return _tracker
 
 

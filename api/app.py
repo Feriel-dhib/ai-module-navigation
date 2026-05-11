@@ -24,6 +24,7 @@ from ai_module.config.settings import (
     HOST,
     MAX_CONTENT_LENGTH,
     PORT,
+    STT_BACKEND,
     UPLOAD_FOLDER,
     WHISPER_ALLOWED_LANGUAGES,
 )
@@ -48,6 +49,7 @@ from ai_module.vision.air_click.air_click import (
     reset_dwell,
 )
 from ai_module.vision.eye_navigation.eye_controller import process_eye_navigation
+from ai_module.vision.sign_language.predictor import predict_sign
 
 logger = logging.getLogger(__name__)
 
@@ -206,11 +208,13 @@ def create_app() -> Flask:
             {
                 "status": "ok",
                 "api_key_required": bool(API_KEY),
+                "stt_backend": STT_BACKEND,
                 "whisper_loaded": is_whisper_loaded(),
                 "whisper_model": WHISPER_MODEL_NAME,
                 "whisper_languages": sorted(WHISPER_ALLOWED_LANGUAGES),
                 "tts_engine": "pyttsx3",
                 "air_click_loaded": True,
+                "sign_language_loaded": True,
                 "intent_router_loaded": True,
             }
         )
@@ -590,6 +594,33 @@ def create_app() -> Flask:
             result.get("match"),
         )
         return jsonify(result)
+
+    @app.route("/sign_text/predict", methods=["POST"])
+    def sign_text_predict():
+        """Predict a sign-language gesture from a camera frame.
+
+        Request:
+            multipart/form-data with:
+              - image: image file (jpeg/png/webp)
+        Response:
+            {"gesture": str|null, "confidence": float, "landmarks_detected": bool}
+        """
+        if "image" not in request.files:
+            return jsonify({"error": "Missing image file field named 'image'."}), 400
+
+        image_file = request.files["image"]
+        if not image_file.filename:
+            return jsonify({"error": "Image filename cannot be empty."}), 400
+
+        try:
+            image_bytes = image_file.read()
+            result = predict_sign(image_bytes)
+            return jsonify(result)
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+        except Exception as exc:
+            logger.exception("Unexpected error while processing /sign_text/predict.")
+            return jsonify({"error": str(exc)}), 500
 
     @app.route("/screen-summary", methods=["POST"])
     def screen_summary_endpoint():
